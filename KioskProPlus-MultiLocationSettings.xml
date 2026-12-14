@@ -102,7 +102,7 @@
 				<key>idleTime</key>
 				<string>0</string>
 				<key>refreshTime</key>
-				<string>0</string>
+				<string>30</string>
 				<!--  Settings access: 1 = Touch Gesture + Passcode     -->
 				<!--  (NOT shown on launch/reboot)                       -->
 				<key>showSettings</key>
@@ -155,7 +155,7 @@
 				<key>idleTime</key>
 				<string>0</string>
 				<key>refreshTime</key>
-				<string>0</string>
+				<string>30</string>
 				<!--  Settings access: 1 = Touch Gesture + Passcode     -->
 				<!--  (NOT shown on launch/reboot)                       -->
 				<key>showSettings</key>
