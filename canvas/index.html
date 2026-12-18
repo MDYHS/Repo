@@ -45,10 +45,7 @@
   .shard { position:absolute; right:-34px; bottom:-58px; width:170px; height:auto; pointer-events:none; opacity:.06; transform:rotate(-10deg); transition:transform .7s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
   .primary .shard path { fill:#fff; } .secondary .shard path { fill:var(--navy); }
   a.choice:hover .shard, a.choice:focus-visible .shard { opacity:.14; transform:rotate(8deg) scale(1.08); }
-  .icon, .who, .how, .go, .last { position:relative; }
-  .last { display:none; font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:4px 9px; border-radius:99px; border:1px solid currentColor; margin-bottom:6px; }
-  .primary .last { color:var(--gold-light); } .secondary .last { color:#8a6a1f; }
-  a.choice.was-last .last { display:inline-block; }
+  .icon, .who, .how, .go { position:relative; }
   h1 { margin:0; font-size:clamp(26px,4.4vw,34px); font-weight:700; color:var(--navy); text-align:center; letter-spacing:-.01em; }
   .lead { margin:16px 0 28px; text-align:center; color:var(--muted); font-size:16px; font-weight:500; }
   .choices { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
@@ -97,17 +94,15 @@
   <h1>Sign in to Canvas</h1>
   <p class="lead">Choose the option that describes you.</p>
   <div class="choices">
-    <a class="choice primary" data-choice="school" href="https://magendavidyeshivah.instructure.com/login/saml">
+    <a class="choice primary" href="https://magendavidyeshivah.instructure.com/login/saml">
       <svg class="shard" viewBox="0 0 406 448" aria-hidden="true"><path class="st0" d="M16,315.08c17.6-28.35,54.13-88.32,54.13-88.32L1.82,112.68h138.21L207.21,0l64.97,112.68c-14.36,24-30.67,51.52-44.96,75.69h-93.92s29.31,52.29,43.7,76.13c0,0-43.75,76.13-43.7,76.13H0s10.72-17.05,16-25.55"/><path class="st1" d="M359.22,188.37h-43.83l-43.21-75.69h133.64l-46.61,75.69Z"/><path class="st1" d="M194.93,447.26l-61.63-106.63h82.13l20.49,35.79-40.99,70.84Z"/></svg>
-      <span class="last">You signed in here last time</span>
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8"/><path d="M22 9v6"/></svg></span>
       <span class="who">Students &amp; Teachers</span>
       <span class="how">Sign in with your MDY Google account.</span>
       <span class="go">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="choice secondary" data-choice="family" href="https://magendavidyeshivah.instructure.com/login/canvas">
+    <a class="choice secondary" href="https://magendavidyeshivah.instructure.com/login/canvas">
       <svg class="shard" viewBox="0 0 406 448" aria-hidden="true"><path class="st0" d="M16,315.08c17.6-28.35,54.13-88.32,54.13-88.32L1.82,112.68h138.21L207.21,0l64.97,112.68c-14.36,24-30.67,51.52-44.96,75.69h-93.92s29.31,52.29,43.7,76.13c0,0-43.75,76.13-43.7,76.13H0s10.72-17.05,16-25.55"/><path class="st1" d="M359.22,188.37h-43.83l-43.21-75.69h133.64l-46.61,75.69Z"/><path class="st1" d="M194.93,447.26l-61.63-106.63h82.13l20.49,35.79-40.99,70.84Z"/></svg>
-      <span class="last">You signed in here last time</span>
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19c.5-3.4 3-5.4 6.2-5.4s5.7 2 6.2 5.4"/><circle cx="17.4" cy="9.2" r="2.4"/><path d="M16.6 13.9c2.5.2 4.2 1.9 4.6 4.6"/></svg></span>
       <span class="who">Parents &amp; Observers</span>
       <span class="how">Sign in with your Canvas username and password.</span>
@@ -118,18 +113,5 @@
   <svg class="trace" aria-hidden="true"><rect x="9" y="14" rx="15" pathLength="1"/></svg>
 </main>
 <footer>Magen David Yeshivah</footer>
-<script>
-(function () {
-  // Remember the last choice on this device. One word, kept in this browser only.
-  var KEY = 'mdyCanvasChoice';
-  try {
-    var last = localStorage.getItem(KEY);
-    document.querySelectorAll('a.choice').forEach(function (a) {
-      if (a.dataset.choice === last) { a.classList.add('was-last'); a.focus({ preventScroll: true }); }
-      a.addEventListener('click', function () { try { localStorage.setItem(KEY, a.dataset.choice); } catch (e) {} });
-    });
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
